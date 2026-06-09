@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { detectIngredients } from "@/lib/ingredientDetection";
+import { getRecipeRecommendations } from "@/lib/recipeService";
 
 const MAX_UPLOAD_COUNT = 5;
 const ALLOWED_IMAGE_TYPES = new Set([
@@ -6,43 +8,6 @@ const ALLOWED_IMAGE_TYPES = new Set([
   "image/png",
   "image/webp",
 ]);
-
-const mockIngredients = [
-  { name: "Tomatoes", confidence: 0.98 },
-  { name: "Spinach", confidence: 0.94 },
-  { name: "Eggs", confidence: 0.92 },
-  { name: "Cheddar cheese", confidence: 0.89 },
-  { name: "Bell pepper", confidence: 0.86 },
-];
-
-function createMockRecipes(cuisine: string) {
-  return [
-    {
-      id: "garden-skillet",
-      title: `${cuisine} Garden Skillet`,
-      description:
-        "A quick one-pan meal with eggs, vegetables, and melted cheddar.",
-      cuisine,
-      matchedIngredients: ["Eggs", "Tomatoes", "Spinach", "Cheddar cheese"],
-      missingIngredients: ["Olive oil"],
-      prepTimeMinutes: 10,
-      cookTimeMinutes: 15,
-      servings: 2,
-    },
-    {
-      id: "stuffed-peppers",
-      title: `${cuisine} Stuffed Peppers`,
-      description:
-        "Roasted bell peppers filled with seasoned vegetables and cheese.",
-      cuisine,
-      matchedIngredients: ["Bell pepper", "Tomatoes", "Spinach", "Cheddar cheese"],
-      missingIngredients: ["Rice"],
-      prepTimeMinutes: 15,
-      cookTimeMinutes: 30,
-      servings: 4,
-    },
-  ];
-}
 
 export async function POST(request: Request) {
   let formData: FormData;
@@ -93,11 +58,13 @@ export async function POST(request: Request) {
     typeof cuisineValue === "string" && cuisineValue.trim()
       ? cuisineValue.trim()
       : "Flexible";
+  const ingredients = await detectIngredients(images);
+  const recipes = await getRecipeRecommendations(ingredients, cuisine);
 
   return NextResponse.json({
     cuisine,
     analyzedImages: images.length,
-    ingredients: mockIngredients,
-    recipes: createMockRecipes(cuisine),
+    ingredients,
+    recipes,
   });
 }

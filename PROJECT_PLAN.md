@@ -83,7 +83,7 @@ feat: add mock API
 
 ## Phase 3: Frontend
 
-Status: Pending
+Status: Completed
 
 Tasks:
 - Upload component

@@ -66,9 +66,16 @@ export function ImageUploader({
     }
 
     const existingKeys = new Set(files.map(fileKey));
-    const uniqueFiles = incomingFiles.filter(
-      (file) => !existingKeys.has(fileKey(file)),
-    );
+    const uniqueFiles = incomingFiles.filter((file) => {
+      const key = fileKey(file);
+
+      if (existingKeys.has(key)) {
+        return false;
+      }
+
+      existingKeys.add(key);
+      return true;
+    });
     const nextFiles = [...files, ...uniqueFiles];
 
     if (nextFiles.length > MAX_UPLOAD_COUNT) {

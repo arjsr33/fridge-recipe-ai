@@ -4,6 +4,8 @@
 
 ### Added
 
+- Added mock ingredient detection and recipe recommendation service modules.
+- Connected the analyze API route to the replaceable service layer.
 - Added the responsive upload and recipe recommendation experience.
 - Added image previews, removal controls, cuisine selection, loading, and error states.
 - Added ingredient chips and recipe cards backed by the mock API.

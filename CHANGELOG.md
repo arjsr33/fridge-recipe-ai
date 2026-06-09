@@ -4,6 +4,7 @@
 
 ### Added
 
+- Added production API integration tests and browser testing documentation.
 - Added production, API, upload, and Vercel deployment documentation.
 - Clarified that the mock release requires no environment variables.
 - Added mock ingredient detection and recipe recommendation service modules.
@@ -18,3 +19,8 @@
 - Added the project-specific homepage scaffold and metadata.
 - Added the required `src/components` and `src/lib` structure.
 - Replaced the starter README with project setup and mock-service guidance.
+
+### Fixed
+
+- Prevented duplicate files in a single selection or drop from using multiple
+  upload slots.

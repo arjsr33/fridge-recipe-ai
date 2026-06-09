@@ -4,6 +4,10 @@
 
 ### Added
 
+- Added the responsive upload and recipe recommendation experience.
+- Added image previews, removal controls, cuisine selection, loading, and error states.
+- Added ingredient chips and recipe cards backed by the mock API.
+- Added shared frontend response types under `src/lib`.
 - Added the mock `/api/analyze-fridge` multipart upload endpoint.
 - Added server-side image count and file type validation.
 - Added mock ingredient and cuisine-based recipe responses.

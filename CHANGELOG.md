@@ -4,6 +4,8 @@
 
 ### Added
 
+- Added production, API, upload, and Vercel deployment documentation.
+- Clarified that the mock release requires no environment variables.
 - Added mock ingredient detection and recipe recommendation service modules.
 - Connected the analyze API route to the replaceable service layer.
 - Added the responsive upload and recipe recommendation experience.

@@ -14,19 +14,26 @@ Users can:
 4. View ingredients.
 5. View recipe recommendations.
 
-Use mock services only.
+Use mock services by default.
 
 Do NOT:
 
 - Ask for API keys
-- Integrate Gemini
-- Integrate Spoonacular
 - Commit secrets
+- Make live provider calls from automated tests
 
-Future integrations will replace:
+Live provider adapters are configured through environment variables and live
+behind:
 
 - src/lib/ingredientDetection.ts
 - src/lib/recipeService.ts
+
+Supported provider adapters:
+
+- Gemini for image ingredient detection
+- Spoonacular for recipe recommendations
+
+Keep `SERVICE_MODE=mock` unless the user explicitly enables live providers.
 
 ## Stack
 
@@ -91,7 +98,6 @@ Stop if:
 - Build cannot be fixed.
 - Lint cannot be fixed.
 - Merge conflict requires manual action.
-- Real API integration is required.
 - Secret may be committed.
 
 ## Expected Structure

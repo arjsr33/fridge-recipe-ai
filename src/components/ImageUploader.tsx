@@ -9,13 +9,13 @@ import {
   useRef,
   useState,
 } from "react";
-
-const MAX_UPLOAD_COUNT = 5;
-const ALLOWED_IMAGE_TYPES = new Set([
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-]);
+import {
+  ALLOWED_IMAGE_TYPES,
+  formatMegabytes,
+  MAX_IMAGE_SIZE_BYTES,
+  MAX_TOTAL_IMAGE_SIZE_BYTES,
+  MAX_UPLOAD_COUNT,
+} from "@/lib/uploadLimits";
 
 type ImageUploaderProps = {
   files: File[];
@@ -65,6 +65,17 @@ export function ImageUploader({
       return;
     }
 
+    const oversizedFile = incomingFiles.find(
+      (file) => file.size > MAX_IMAGE_SIZE_BYTES,
+    );
+
+    if (oversizedFile) {
+      setValidationError(
+        `Each image must be ${formatMegabytes(MAX_IMAGE_SIZE_BYTES)} or smaller.`,
+      );
+      return;
+    }
+
     const existingKeys = new Set(files.map(fileKey));
     const uniqueFiles = incomingFiles.filter((file) => {
       const key = fileKey(file);
@@ -80,6 +91,17 @@ export function ImageUploader({
 
     if (nextFiles.length > MAX_UPLOAD_COUNT) {
       setValidationError(`You can upload up to ${MAX_UPLOAD_COUNT} images.`);
+      return;
+    }
+
+    const totalSize = nextFiles.reduce((sum, file) => sum + file.size, 0);
+
+    if (totalSize > MAX_TOTAL_IMAGE_SIZE_BYTES) {
+      setValidationError(
+        `All images together must be ${formatMegabytes(
+          MAX_TOTAL_IMAGE_SIZE_BYTES,
+        )} or smaller.`,
+      );
       return;
     }
 
@@ -129,10 +151,10 @@ export function ImageUploader({
       <div className="mb-3 flex items-end justify-between gap-4">
         <div>
           <h2 className="text-lg font-semibold text-slate-950">
-            Fridge photos
+            Fridge photos <span className="text-slate-400">(optional)</span>
           </h2>
           <p className="mt-1 text-sm text-slate-500">
-            Add up to five clear images of shelves and drawers.
+            Add up to five clear images, or enter ingredients as text below.
           </p>
         </div>
         <span className="shrink-0 text-sm font-medium text-slate-500">
@@ -170,7 +192,8 @@ export function ImageUploader({
           Choose photos or drop them here
         </span>
         <span className="mt-1 text-sm text-slate-500">
-          JPG, JPEG, PNG, or WebP
+          JPG, JPEG, PNG, or WebP. Max{" "}
+          {formatMegabytes(MAX_IMAGE_SIZE_BYTES)} each.
         </span>
         <input
           id={inputId}
